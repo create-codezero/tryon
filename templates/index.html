@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Try-On Pro</title>
+    <style>
+        body { margin: 0; background: #000; overflow: hidden; }
+        canvas { position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; object-fit: cover; }
+        #outputCanvas { transform: scaleX(-1); z-index: 1; } /* Mirror View */
+        #threeCanvas { z-index: 2; pointer-events: none; }
+        #status { position: absolute; top: 20px; left: 20px; color: #0f0; z-index: 3; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <div id="status">Loading Assets...</div>
+    <video id="videoElement" style="display:none;" autoplay playsinline></video>
+    <canvas id="outputCanvas"></canvas>
+    <canvas id="threeCanvas"></canvas>
+
+    <script src="https://cdn.jsdelivr.net/gh/kripken/ammo.js@master/builds/ammo.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="/static/main.js"></script>
+</body>
+</html>
